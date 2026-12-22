@@ -1,0 +1,1108 @@
+KLIEN PHP cURL - MODE FUNGSIONAL - target http://127.0.0.1:8000
+==============================================================================
+[S01] Health check (tanpa API key)
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/health
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 200  (9 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 2488f667e8db63d8
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "service": "kos-api",
+        "version": "v1",
+        "database": "ok",
+        "time": "2026-12-22T08:09:50+07:00"
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[S02] Daftar kos (peran reader)
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos?per_page=3
+X-API-Key: demo******
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 200  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 75c2aaadc26a7671
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 1,
+            "nama": "Kos Melati Tembalang",
+            "alamat": "Jl. Banjarsari Barat No. 12",
+            "kecamatan": "Tembalang",
+            "tipe": "putri",
+            "harga_per_bulan": 850000,
+            "jumlah_kamar_tersedia": 5,
+            "fasilitas": [
+                "WiFi",
+                "AC",
+                "Kamar mandi dalam"
+            ],
+            "status": "tersedia",
+            "created_at": "2026-12-01T08:00:00+07:00",
+            "updated_at": "2026-12-01T08:00:00+07:00"
+        },
+        {
+            "id": 2,
+            "nama": "Kos Garuda Putra",
+            "alamat": "Jl. Ngesrep Timur V No. 7",
+            "kecamatan": "Banyumanik",
+            "tipe": "putra",
+            "harga_per_bulan": 700000,
+            "jumlah_kamar_tersedia": 3,
+            "fasilitas": [
+                "WiFi",
+                "Parkir motor"
+            ],
+            "status": "tersedia",
+            "created_at": "2026-12-01T08:00:00+07:00",
+            "updated_at": "2026-12-01T08:00:00+07:00"
+        },
+        {
+            "id": 3,
+            "nama": "Kos Anggrek Residence",
+            "alamat": "Jl. Pandanaran II No. 21",
+            "kecamatan": "Semarang Tengah",
+            "tipe": "campur",
+            "harga_per_bulan": 1500000,
+            "jumlah_kamar_tersedia": 2,
+            "fasilitas": [
+                "WiFi",
+                "AC",
+                "Kamar mandi dalam",
+                "Laundry"
+            ],
+            "status": "tersedia",
+            "created_at": "2026-12-01T08:00:00+07:00",
+            "updated_at": "2026-12-01T08:00:00+07:00"
+        }
+    ],
+    "meta": {
+        "page": 1,
+        "per_page": 3,
+        "total": 8
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[S03] Filter kecamatan & tipe
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos?kecamatan=Tembalang&tipe=putri
+X-API-Key: demo******
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 200  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 4cc9ffb1f8c73a25
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 1,
+            "nama": "Kos Melati Tembalang",
+            "alamat": "Jl. Banjarsari Barat No. 12",
+            "kecamatan": "Tembalang",
+            "tipe": "putri",
+            "harga_per_bulan": 850000,
+            "jumlah_kamar_tersedia": 5,
+            "fasilitas": [
+                "WiFi",
+                "AC",
+                "Kamar mandi dalam"
+            ],
+            "status": "tersedia",
+            "created_at": "2026-12-01T08:00:00+07:00",
+            "updated_at": "2026-12-01T08:00:00+07:00"
+        },
+        {
+            "id": 7,
+            "nama": "Kos Mawar Tembalang",
+            "alamat": "Jl. Tirto Agung No. 9",
+            "kecamatan": "Tembalang",
+            "tipe": "putri",
+            "harga_per_bulan": 800000,
+            "jumlah_kamar_tersedia": 6,
+            "fasilitas": [
+                "WiFi",
+                "Kamar mandi dalam"
+            ],
+            "status": "tersedia",
+            "created_at": "2026-12-01T08:00:00+07:00",
+            "updated_at": "2026-12-01T08:00:00+07:00"
+        }
+    ],
+    "meta": {
+        "page": 1,
+        "per_page": 10,
+        "total": 2
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[S04] Detail kos id=1
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/1
+X-API-Key: demo******
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 200  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 68a60bf6cc286e8a
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 1,
+        "nama": "Kos Melati Tembalang",
+        "alamat": "Jl. Banjarsari Barat No. 12",
+        "kecamatan": "Tembalang",
+        "tipe": "putri",
+        "harga_per_bulan": 850000,
+        "jumlah_kamar_tersedia": 5,
+        "fasilitas": [
+            "WiFi",
+            "AC",
+            "Kamar mandi dalam"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-01T08:00:00+07:00",
+        "updated_at": "2026-12-01T08:00:00+07:00"
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[S05] CREATE kos baru (admin)
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Uji Klien 010950",
+    "alamat": "Jl. Pemuda No. 99",
+    "kecamatan": "Semarang Tengah",
+    "tipe": "campur",
+    "harga_per_bulan": 1200000,
+    "jumlah_kamar_tersedia": 4,
+    "fasilitas": [
+        "WiFi",
+        "AC"
+    ]
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 201  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 39bcfdfaf3e3e22c
+Location: /api/v1/kos/9
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 9,
+        "nama": "Kos Uji Klien 010950",
+        "alamat": "Jl. Pemuda No. 99",
+        "kecamatan": "Semarang Tengah",
+        "tipe": "campur",
+        "harga_per_bulan": 1200000,
+        "jumlah_kamar_tersedia": 4,
+        "fasilitas": [
+            "WiFi",
+            "AC"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-22T08:09:50+07:00",
+        "updated_at": "2026-12-22T08:09:50+07:00"
+    }
+}
+HASIL: PASS (diharapkan HTTP 201)
+==============================================================================
+[S06] Baca kos baru id=9 (bukti data tersimpan)
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/9
+X-API-Key: demo******
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 200  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 557f6f6000debdad
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 9,
+        "nama": "Kos Uji Klien 010950",
+        "alamat": "Jl. Pemuda No. 99",
+        "kecamatan": "Semarang Tengah",
+        "tipe": "campur",
+        "harga_per_bulan": 1200000,
+        "jumlah_kamar_tersedia": 4,
+        "fasilitas": [
+            "WiFi",
+            "AC"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-22T08:09:50+07:00",
+        "updated_at": "2026-12-22T08:09:50+07:00"
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[S07] UPDATE penuh (PUT)
+>>> REQUEST
+PUT http://127.0.0.1:8000/api/v1/kos/9
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Uji Klien 010950",
+    "alamat": "Jl. Pemuda No. 99",
+    "kecamatan": "Semarang Tengah",
+    "tipe": "campur",
+    "harga_per_bulan": 1350000,
+    "jumlah_kamar_tersedia": 3,
+    "fasilitas": [
+        "WiFi",
+        "AC"
+    ]
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 200  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 15d684cf7ea23ba8
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 9,
+        "nama": "Kos Uji Klien 010950",
+        "alamat": "Jl. Pemuda No. 99",
+        "kecamatan": "Semarang Tengah",
+        "tipe": "campur",
+        "harga_per_bulan": 1350000,
+        "jumlah_kamar_tersedia": 3,
+        "fasilitas": [
+            "WiFi",
+            "AC"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-22T08:09:50+07:00",
+        "updated_at": "2026-12-22T08:09:50+07:00"
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[S08] UPDATE sebagian (PATCH)
+>>> REQUEST
+PATCH http://127.0.0.1:8000/api/v1/kos/9
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "fasilitas": [
+        "WiFi",
+        "AC",
+        "Laundry"
+    ]
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 200  (4 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 1c98b533f95982ce
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 9,
+        "nama": "Kos Uji Klien 010950",
+        "alamat": "Jl. Pemuda No. 99",
+        "kecamatan": "Semarang Tengah",
+        "tipe": "campur",
+        "harga_per_bulan": 1350000,
+        "jumlah_kamar_tersedia": 3,
+        "fasilitas": [
+            "WiFi",
+            "AC",
+            "Laundry"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-22T08:09:50+07:00",
+        "updated_at": "2026-12-22T08:09:50+07:00"
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[S09] POST tanpa X-API-Key -> 401
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Uji Klien 010950",
+    "alamat": "Jl. Pemuda No. 99",
+    "kecamatan": "Semarang Tengah",
+    "tipe": "campur",
+    "harga_per_bulan": 1200000,
+    "jumlah_kamar_tersedia": 4,
+    "fasilitas": [
+        "WiFi",
+        "AC"
+    ]
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 401  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 053f1c98e3f0bfb8
+Www-Authenticate: ApiKey realm="kos-api"
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "API key tidak ada. Sertakan header X-API-Key.",
+        "request_id": "053f1c98e3f0bfb8"
+    }
+}
+HASIL: PASS (diharapkan HTTP 401)
+==============================================================================
+[S10] POST dengan API key salah -> 401
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: kunc******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Uji Klien 010950",
+    "alamat": "Jl. Pemuda No. 99",
+    "kecamatan": "Semarang Tengah",
+    "tipe": "campur",
+    "harga_per_bulan": 1200000,
+    "jumlah_kamar_tersedia": 4,
+    "fasilitas": [
+        "WiFi",
+        "AC"
+    ]
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 401  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 485ff309f6593487
+Www-Authenticate: ApiKey realm="kos-api"
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "API key tidak valid.",
+        "request_id": "485ff309f6593487"
+    }
+}
+HASIL: PASS (diharapkan HTTP 401)
+==============================================================================
+[S11] POST dengan key reader -> 403 (terautentikasi, tidak berhak)
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Uji Klien 010950",
+    "alamat": "Jl. Pemuda No. 99",
+    "kecamatan": "Semarang Tengah",
+    "tipe": "campur",
+    "harga_per_bulan": 1200000,
+    "jumlah_kamar_tersedia": 4,
+    "fasilitas": [
+        "WiFi",
+        "AC"
+    ]
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 403  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: fb6d25d45b85491f
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "FORBIDDEN",
+        "message": "API key valid, tetapi tidak berhak melakukan aksi ini (butuh peran admin).",
+        "request_id": "fb6d25d45b85491f"
+    }
+}
+HASIL: PASS (diharapkan HTTP 403)
+==============================================================================
+[S12] GET kos id=9999 -> 404
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/9999
+X-API-Key: demo******
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 404  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: f535aefb6f149f4b
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "NOT_FOUND",
+        "message": "Kos dengan id 9999 tidak ditemukan.",
+        "request_id": "f535aefb6f149f4b"
+    }
+}
+HASIL: PASS (diharapkan HTTP 404)
+==============================================================================
+[S13] DELETE pada koleksi /kos -> 405
+>>> REQUEST
+DELETE http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 405  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 0934016192bfa176
+Allow: GET, POST
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "METHOD_NOT_ALLOWED",
+        "message": "Method DELETE tidak diizinkan untuk endpoint ini.",
+        "request_id": "0934016192bfa176"
+    }
+}
+HASIL: PASS (diharapkan HTTP 405)
+==============================================================================
+[S14] POST dengan Content-Type text/plain -> 415
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: text/plain
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Uji Klien 010950",
+    "alamat": "Jl. Pemuda No. 99",
+    "kecamatan": "Semarang Tengah",
+    "tipe": "campur",
+    "harga_per_bulan": 1200000,
+    "jumlah_kamar_tersedia": 4,
+    "fasilitas": [
+        "WiFi",
+        "AC"
+    ]
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 415  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 6f60919d21a74610
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "UNSUPPORTED_MEDIA_TYPE",
+        "message": "Content-Type harus application/json.",
+        "request_id": "6f60919d21a74610",
+        "details": [
+            {
+                "field": "Content-Type",
+                "message": "Diterima: text/plain"
+            }
+        ]
+    }
+}
+HASIL: PASS (diharapkan HTTP 415)
+==============================================================================
+[S15] POST JSON rusak (sintaks) -> 400
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{"nama": "Kos Rusak", "alamat": 
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 400  (4 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 7ec316296995865d
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "INVALID_JSON",
+        "message": "Body bukan JSON yang valid.",
+        "request_id": "7ec316296995865d",
+        "details": [
+            {
+                "field": "(body)",
+                "message": "Syntax error"
+            }
+        ]
+    }
+}
+HASIL: PASS (diharapkan HTTP 400)
+==============================================================================
+[S16] POST field wajib kurang & tipe salah -> 400
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Tanpa Alamat",
+    "kecamatan": "Tembalang",
+    "tipe": "putri",
+    "harga_per_bulan": "850000",
+    "jumlah_kamar_tersedia": 2
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 400  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 47039f958d5f6efe
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Data tidak valid.",
+        "request_id": "47039f958d5f6efe",
+        "details": [
+            {
+                "field": "alamat",
+                "message": "Field wajib diisi."
+            },
+            {
+                "field": "harga_per_bulan",
+                "message": "Harus bertipe integer (angka bulat, bukan string/desimal)."
+            }
+        ]
+    }
+}
+HASIL: PASS (diharapkan HTTP 400)
+==============================================================================
+[S17] POST aturan domain dilanggar (harga negatif, tipe tak dikenal) -> 400
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Salah Aturan",
+    "alamat": "Jl. Contoh No. 1",
+    "kecamatan": "Tembalang",
+    "tipe": "campuran",
+    "harga_per_bulan": -500,
+    "jumlah_kamar_tersedia": 2
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 400  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 2281ce24e0b60833
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Data tidak valid.",
+        "request_id": "2281ce24e0b60833",
+        "details": [
+            {
+                "field": "tipe",
+                "message": "Harus salah satu dari: putra, putri, campur."
+            },
+            {
+                "field": "harga_per_bulan",
+                "message": "Harus antara 100000 dan 20000000."
+            }
+        ]
+    }
+}
+HASIL: PASS (diharapkan HTTP 400)
+==============================================================================
+[S18] POST duplikat (nama+alamat sama) -> 409
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Uji Klien 010950",
+    "alamat": "Jl. Pemuda No. 99",
+    "kecamatan": "Semarang Tengah",
+    "tipe": "campur",
+    "harga_per_bulan": 1200000,
+    "jumlah_kamar_tersedia": 4,
+    "fasilitas": [
+        "WiFi",
+        "AC"
+    ]
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 409  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 2e3b33ac5865b9a4
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "CONFLICT",
+        "message": "Kos dengan nama dan alamat yang sama sudah ada.",
+        "request_id": "2e3b33ac5865b9a4"
+    }
+}
+HASIL: PASS (diharapkan HTTP 409)
+==============================================================================
+[S19] CREATE pemesanan (kamar kos berkurang 1)
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/pemesanan
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "kos_id": 9,
+    "nama_pemesan": "Andi Pratama",
+    "no_hp": "081234567890",
+    "tanggal_mulai": "2026-12-29",
+    "durasi_bulan": 3
+}
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 201  (4 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 909744ab896d40b7
+Location: /api/v1/pemesanan/1
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 1,
+        "kos_id": 9,
+        "nama_pemesan": "Andi Pratama",
+        "no_hp": "081234567890",
+        "tanggal_mulai": "2026-12-29",
+        "durasi_bulan": 3,
+        "total_harga": 4050000,
+        "status": "aktif",
+        "created_at": "2026-12-22T08:09:50+07:00",
+        "kamar_tersisa": 2
+    }
+}
+HASIL: PASS (diharapkan HTTP 201)
+==============================================================================
+[S20] DELETE kos yang masih punya pemesanan -> 409
+>>> REQUEST
+DELETE http://127.0.0.1:8000/api/v1/kos/9
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 409  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: fd0d2620cb9ef534
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "CONFLICT",
+        "message": "Kos masih memiliki pemesanan; hapus/batalkan pemesanan terlebih dahulu.",
+        "request_id": "fd0d2620cb9ef534"
+    }
+}
+HASIL: PASS (diharapkan HTTP 409)
+==============================================================================
+[S21] DELETE pemesanan (kamar dikembalikan)
+>>> REQUEST
+DELETE http://127.0.0.1:8000/api/v1/pemesanan/1
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 200  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 8590d8cef9fc1fa1
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 1,
+        "deleted": true,
+        "kamar_dikembalikan": true
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[S22] DELETE kos
+>>> REQUEST
+DELETE http://127.0.0.1:8000/api/v1/kos/9
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 200  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: bd441664e3b14b24
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 9,
+        "deleted": true
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[S23] GET kos yang sudah dihapus -> 404
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/9
+X-API-Key: demo******
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 404  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 766f91a2d9a9bbfe
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "NOT_FOUND",
+        "message": "Kos dengan id 9 tidak ditemukan.",
+        "request_id": "766f91a2d9a9bbfe"
+    }
+}
+HASIL: PASS (diharapkan HTTP 404)
+==============================================================================
+[S24] Baca audit_log (admin)
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/audit-log?limit=8
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 200  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: a1b450c56751842f
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 16,
+            "timestamp": "2026-12-22T08:09:50+07:00",
+            "request_id": "bd441664e3b14b24",
+            "action": "DELETE",
+            "resource": "kos",
+            "resource_id": 9,
+            "actor": "admin",
+            "key_fingerprint": "2d1b3330",
+            "http_method": "DELETE",
+            "path": "/api/v1/kos/9",
+            "status_code": 200,
+            "result": "SUCCESS",
+            "summary": {
+                "before": {
+                    "id": 9,
+                    "nama": "Kos Uji Klien 010950",
+                    "alamat": "Jl. Pemuda No. 99",
+                    "kecamatan": "Semarang Tengah",
+                    "tipe": "campur",
+                    "harga_per_bulan": 1350000,
+                    "jumlah_kamar_tersedia": 3,
+                    "fasilitas": [
+                        "WiFi",
+                        "AC",
+                        "Laundry"
+                    ],
+                    "status": "tersedia",
+                    "created_at": "2026-12-22T08:09:50+07:00",
+                    "updated_at": "2026-12-22T08:09:50+07:00"
+                }
+            },
+            "client_ip": "127.0.0.1"
+        },
+        {
+            "id": 15,
+            "timestamp": "2026-12-22T08:09:50+07:00",
+            "request_id": "8590d8cef9fc1fa1",
+            "action": "DELETE",
+            "resource": "pemesanan",
+            "resource_id": 1,
+            "actor": "admin",
+            "key_fingerprint": "2d1b3330",
+            "http_method": "DELETE",
+            "path": "/api/v1/pemesanan/1",
+            "status_code": 200,
+            "result": "SUCCESS",
+            "summary": {
+                "before": {
+                    "id": 1,
+                    "kos_id": 9,
+                    "nama_pemesan": "Andi Pratama",
+                    "no_hp": "081234567890",
+                    "tanggal_mulai": "2026-12-29",
+                    "durasi_bulan": 3,
+                    "total_harga": 4050000,
+                    "status": "aktif",
+                    "created_at": "2026-12-22T08:09:50+07:00"
+                },
+                "efek_samping": {
+                    "kos_id": 9,
+                    "jumlah_kamar_tersedia": {
+                        "from": 2,
+                        "to": 3
+                    }
+                }
+            },
+            "client_ip": "127.0.0.1"
+        },
+        {
+            "id": 14,
+            "timestamp": "2026-12-22T08:09:50+07:00",
+            "request_id": "fd0d2620cb9ef534",
+            "action": "DELETE",
+            "resource": "kos",
+            "resource_id": 9,
+            "actor": "admin",
+            "key_fingerprint": "2d1b3330",
+            "http_method": "DELETE",
+            "path": "/api/v1/kos/9",
+            "status_code": 409,
+            "result": "FAILED",
+            "summary": {
+                "error_code": "CONFLICT",
+                "message": "Kos masih memiliki pemesanan; hapus/batalkan pemesanan terlebih dahulu."
+            },
+            "client_ip": "127.0.0.1"
+        },
+        {
+            "id": 13,
+            "timestamp": "2026-12-22T08:09:50+07:00",
+            "request_id": "909744ab896d40b7",
+            "action": "CREATE",
+            "resource": "pemesanan",
+            "resource_id": 1,
+            "actor": "admin",
+            "key_fingerprint": "2d1b3330",
+            "http_method": "POST",
+            "path": "/api/v1/pemesanan",
+            "status_code": 201,
+            "result": "SUCCESS",
+            "summary": {
+                "after": {
+                    "id": 1,
+                    "kos_id": 9,
+                    "nama_pemesan": "Andi Pratama",
+                    "no_hp": "081234567890",
+                    "tanggal_mulai": "2026-12-29",
+                    "durasi_bulan": 3,
+                    "total_harga": 4050000,
+                    "status": "aktif",
+                    "created_at": "2026-12-22T08:09:50+07:00"
+                },
+                "efek_samping": {
+                    "kos_id": 9,
+                    "jumlah_kamar_tersedia": {
+                        "from": 3,
+                        "to": 2
+                    }
+                }
+            },
+            "client_ip": "127.0.0.1"
+        },
+        {
+            "id": 12,
+            "timestamp": "2026-12-22T08:09:50+07:00",
+            "request_id": "2e3b33ac5865b9a4",
+            "action": "CREATE",
+            "resource": "kos",
+            "resource_id": null,
+            "actor": "admin",
+            "key_fingerprint": "2d1b3330",
+            "http_method": "POST",
+            "path": "/api/v1/kos",
+            "status_code": 409,
+            "result": "FAILED",
+            "summary": {
+                "error_code": "CONFLICT",
+                "message": "Kos dengan nama dan alamat yang sama sudah ada."
+            },
+            "client_ip": "127.0.0.1"
+        },
+        {
+            "id": 11,
+            "timestamp": "2026-12-22T08:09:50+07:00",
+            "request_id": "2281ce24e0b60833",
+            "action": "CREATE",
+            "resource": "kos",
+            "resource_id": null,
+            "actor": "admin",
+            "key_fingerprint": "2d1b3330",
+            "http_method": "POST",
+            "path": "/api/v1/kos",
+            "status_code": 400,
+            "result": "FAILED",
+            "summary": {
+                "error_code": "VALIDATION_ERROR",
+                "message": "Data tidak valid."
+            },
+            "client_ip": "127.0.0.1"
+        },
+        {
+            "id": 10,
+            "timestamp": "2026-12-22T08:09:50+07:00",
+            "request_id": "47039f958d5f6efe",
+            "action": "CREATE",
+            "resource": "kos",
+            "resource_id": null,
+            "actor": "admin",
+            "key_fingerprint": "2d1b3330",
+            "http_method": "POST",
+            "path": "/api/v1/kos",
+            "status_code": 400,
+            "result": "FAILED",
+            "summary": {
+                "error_code": "VALIDATION_ERROR",
+                "message": "Data tidak valid."
+            },
+            "client_ip": "127.0.0.1"
+        },
+        {
+            "id": 9,
+            "timestamp": "2026-12-22T08:09:50+07:00",
+            "request_id": "7ec316296995865d",
+            "action": "CREATE",
+            "resource": "kos",
+            "resource_id": null,
+            "actor": "admin",
+            "key_fingerprint": "2d1b3330",
+            "http_method": "POST",
+            "path": "/api/v1/kos",
+            "status_code": 400,
+            "result": "FAILED",
+            "summary": {
+                "error_code": "INVALID_JSON",
+                "message": "Body bukan JSON yang valid."
+            },
+            "client_ip": "127.0.0.1"
+        }
+    ],
+    "meta": {
+        "count": 8,
+        "limit": 8
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[S25] Baca audit_log dengan key reader -> 403
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/audit-log
+X-API-Key: demo******
+Timeout klien: 10 detik
+PHP Deprecated:  Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 403  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 808a9d442b138773
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "FORBIDDEN",
+        "message": "API key valid, tetapi tidak berhak melakukan aksi ini (butuh peran admin).",
+        "request_id": "808a9d442b138773"
+    }
+}
+HASIL: PASS (diharapkan HTTP 403)
+==============================================================================
+RINGKASAN: PASS=25  FAIL=0

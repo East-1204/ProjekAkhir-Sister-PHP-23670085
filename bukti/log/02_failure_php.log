@@ -1,0 +1,492 @@
+KLIEN PHP cURL - MODE SIMULASI GANGGUAN - target http://127.0.0.1:8000
+==============================================================================
+[F01] Layanan/port tujuan mati (tidak ada server di port 8999)
+>>> REQUEST
+GET http://127.0.0.1:8999/api/v1/health
+Timeout klien: 3 detik
+<<< RESPONSE
+KLIEN GAGAL: cURL error 7 - Failed to connect to 127.0.0.1 port 8999 after 0 ms: Couldn't connect to server  (0 ms)
+Tidak ada kode status HTTP yang diterima klien.
+HASIL: PASS (diharapkan cURL errno 7)
+==============================================================================
+[F02] Respons lambat 5 dtk, timeout klien 2 dtk (GET)
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/1
+X-API-Key: demo******
+X-Simulate-Delay: 5
+Timeout klien: 2 detik
+<<< RESPONSE
+KLIEN GAGAL: cURL error 28 - Operation timed out after 2002 milliseconds with 0 bytes received  (2002 ms)
+Tidak ada kode status HTTP yang diterima klien.
+HASIL: PASS (diharapkan cURL errno 28)
+==============================================================================
+[F03] Baca jumlah kamar awal kos id=1
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/1
+X-API-Key: demo******
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 48618c940c5757c7
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 1,
+        "nama": "Kos Melati Tembalang",
+        "alamat": "Jl. Banjarsari Barat No. 12",
+        "kecamatan": "Tembalang",
+        "tipe": "putri",
+        "harga_per_bulan": 850000,
+        "jumlah_kamar_tersedia": 5,
+        "fasilitas": [
+            "WiFi",
+            "AC",
+            "Kamar mandi dalam"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-01T08:00:00+07:00",
+        "updated_at": "2026-12-01T08:00:00+07:00"
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[F04] POST pemesanan, server menyimpan lalu respons tertunda 5 dtk, klien timeout 2 dtk
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/pemesanan
+X-API-Key: demo******
+Content-Type: application/json
+X-Simulate-Delay: 5
+Timeout klien: 2 detik
+Body:
+{
+    "kos_id": 1,
+    "nama_pemesan": "Budi Retry Naif",
+    "no_hp": "081200000001",
+    "tanggal_mulai": "2026-12-31",
+    "durasi_bulan": 2
+}
+<<< RESPONSE
+KLIEN GAGAL: cURL error 28 - Operation timed out after 2002 milliseconds with 0 bytes received  (2002 ms)
+Tidak ada kode status HTTP yang diterima klien.
+HASIL: PASS (diharapkan cURL errno 28)
+==============================================================================
+[F05] Cek: apakah data tersimpan walau klien timeout?
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/1
+X-API-Key: demo******
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 768e50d7f2d8a931
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 1,
+        "nama": "Kos Melati Tembalang",
+        "alamat": "Jl. Banjarsari Barat No. 12",
+        "kecamatan": "Tembalang",
+        "tipe": "putri",
+        "harga_per_bulan": 850000,
+        "jumlah_kamar_tersedia": 4,
+        "fasilitas": [
+            "WiFi",
+            "AC",
+            "Kamar mandi dalam"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-01T08:00:00+07:00",
+        "updated_at": "2026-12-21T11:15:09+07:00"
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+CEK: Kamar berkurang 1 (awal=5, sekarang=4) -> server MENYIMPAN meski klien timeout => PASS
+==============================================================================
+[F06] RETRY OTOMATIS NAIF: kirim ulang POST yang sama tanpa Idempotency-Key
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/pemesanan
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "kos_id": 1,
+    "nama_pemesan": "Budi Retry Naif",
+    "no_hp": "081200000001",
+    "tanggal_mulai": "2026-12-31",
+    "durasi_bulan": 2
+}
+<<< RESPONSE
+HTTP 201  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: d1d5fcd28c43ec30
+Location: /api/v1/pemesanan/3
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 3,
+        "kos_id": 1,
+        "nama_pemesan": "Budi Retry Naif",
+        "no_hp": "081200000001",
+        "tanggal_mulai": "2026-12-31",
+        "durasi_bulan": 2,
+        "total_harga": 1700000,
+        "status": "aktif",
+        "created_at": "2026-12-21T11:15:11+07:00",
+        "kamar_tersisa": 3
+    }
+}
+HASIL: PASS (diharapkan HTTP 201)
+==============================================================================
+[F07] Cek duplikasi pemesanan atas nama Budi
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/pemesanan?kos_id=1
+X-API-Key: demo******
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 90190767827f5a96
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 2,
+            "kos_id": 1,
+            "nama_pemesan": "Budi Retry Naif",
+            "no_hp": "081200000001",
+            "tanggal_mulai": "2026-12-31",
+            "durasi_bulan": 2,
+            "total_harga": 1700000,
+            "status": "aktif",
+            "created_at": "2026-12-21T11:15:09+07:00"
+        },
+        {
+            "id": 3,
+            "kos_id": 1,
+            "nama_pemesan": "Budi Retry Naif",
+            "no_hp": "081200000001",
+            "tanggal_mulai": "2026-12-31",
+            "durasi_bulan": 2,
+            "total_harga": 1700000,
+            "status": "aktif",
+            "created_at": "2026-12-21T11:15:11+07:00"
+        }
+    ],
+    "meta": {
+        "total": 2
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+CEK: TERJADI DUPLIKASI: 2 pemesanan untuk 1 niat pemesanan => PASS
+==============================================================================
+[F07b] Cek kamar kos id=1 setelah retry
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/1
+X-API-Key: demo******
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: d83b2293c201efe5
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 1,
+        "nama": "Kos Melati Tembalang",
+        "alamat": "Jl. Banjarsari Barat No. 12",
+        "kecamatan": "Tembalang",
+        "tipe": "putri",
+        "harga_per_bulan": 850000,
+        "jumlah_kamar_tersedia": 3,
+        "fasilitas": [
+            "WiFi",
+            "AC",
+            "Kamar mandi dalam"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-01T08:00:00+07:00",
+        "updated_at": "2026-12-21T11:15:11+07:00"
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+CEK: Kamar berkurang 2 (efek samping ganda): 5 -> 3 => PASS
+==============================================================================
+[F07c] Bersihkan: hapus pemesanan id=2
+>>> REQUEST
+DELETE http://127.0.0.1:8000/api/v1/pemesanan/2
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 4fcb705cb3db49e5
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 2,
+        "deleted": true,
+        "kamar_dikembalikan": true
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[F07c] Bersihkan: hapus pemesanan id=3
+>>> REQUEST
+DELETE http://127.0.0.1:8000/api/v1/pemesanan/3
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: ad2df2478d088d12
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 3,
+        "deleted": true,
+        "kamar_dikembalikan": true
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[F08] POST dengan Idempotency-Key=idem-73f2ec182595, respons tertunda, klien timeout
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/pemesanan
+X-API-Key: demo******
+Content-Type: application/json
+Idempotency-Key: idem-73f2ec182595
+X-Simulate-Delay: 5
+Timeout klien: 2 detik
+Body:
+{
+    "kos_id": 1,
+    "nama_pemesan": "Sari Idempotent",
+    "no_hp": "081200000002",
+    "tanggal_mulai": "2026-12-31",
+    "durasi_bulan": 1
+}
+<<< RESPONSE
+KLIEN GAGAL: cURL error 28 - Operation timed out after 2002 milliseconds with 0 bytes received  (2003 ms)
+Tidak ada kode status HTTP yang diterima klien.
+HASIL: PASS (diharapkan cURL errno 28)
+==============================================================================
+[F09] RETRY AMAN: kirim ulang dengan Idempotency-Key yang sama
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/pemesanan
+X-API-Key: demo******
+Content-Type: application/json
+Idempotency-Key: idem-73f2ec182595
+Timeout klien: 10 detik
+Body:
+{
+    "kos_id": 1,
+    "nama_pemesan": "Sari Idempotent",
+    "no_hp": "081200000002",
+    "tanggal_mulai": "2026-12-31",
+    "durasi_bulan": 1
+}
+<<< RESPONSE
+HTTP 201  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 545f7f94c1262cba
+Idempotent-Replay: true
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 4,
+        "kos_id": 1,
+        "nama_pemesan": "Sari Idempotent",
+        "no_hp": "081200000002",
+        "tanggal_mulai": "2026-12-31",
+        "durasi_bulan": 1,
+        "total_harga": 850000,
+        "status": "aktif",
+        "created_at": "2026-12-21T11:15:11+07:00",
+        "kamar_tersisa": 4
+    }
+}
+HASIL: PASS (diharapkan HTTP 201)
+CEK: Header Idempotent-Replay: true (respons diputar ulang, tidak membuat data baru) => PASS
+==============================================================================
+[F10] Cek pemesanan atas nama Sari
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/pemesanan?kos_id=1
+X-API-Key: demo******
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 75b33cd351ed7d55
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 4,
+            "kos_id": 1,
+            "nama_pemesan": "Sari Idempotent",
+            "no_hp": "081200000002",
+            "tanggal_mulai": "2026-12-31",
+            "durasi_bulan": 1,
+            "total_harga": 850000,
+            "status": "aktif",
+            "created_at": "2026-12-21T11:15:11+07:00"
+        }
+    ],
+    "meta": {
+        "total": 1
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+CEK: Hanya 1 pemesanan tercatat (tidak duplikat): 1 => PASS
+==============================================================================
+[F10b] Cek kamar kos id=1
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/1
+X-API-Key: demo******
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 90a3460b4512a0dd
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 1,
+        "nama": "Kos Melati Tembalang",
+        "alamat": "Jl. Banjarsari Barat No. 12",
+        "kecamatan": "Tembalang",
+        "tipe": "putri",
+        "harga_per_bulan": 850000,
+        "jumlah_kamar_tersedia": 4,
+        "fasilitas": [
+            "WiFi",
+            "AC",
+            "Kamar mandi dalam"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-01T08:00:00+07:00",
+        "updated_at": "2026-12-21T11:15:11+07:00"
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+CEK: Kamar hanya berkurang 1: 5 -> 4 => PASS
+==============================================================================
+[F11] Idempotency-Key sama tetapi payload berbeda -> 409
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/pemesanan
+X-API-Key: demo******
+Content-Type: application/json
+Idempotency-Key: idem-73f2ec182595
+Timeout klien: 10 detik
+Body:
+{
+    "kos_id": 1,
+    "nama_pemesan": "Sari Idempotent",
+    "no_hp": "081200000002",
+    "tanggal_mulai": "2026-12-31",
+    "durasi_bulan": 6
+}
+<<< RESPONSE
+HTTP 409  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 293bc3eec099ab5e
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "IDEMPOTENCY_KEY_REUSED",
+        "message": "Idempotency-Key sudah dipakai dengan payload berbeda.",
+        "request_id": "293bc3eec099ab5e"
+    }
+}
+HASIL: PASS (diharapkan HTTP 409)
+==============================================================================
+[F11b] Bersihkan: hapus pemesanan id=4
+>>> REQUEST
+DELETE http://127.0.0.1:8000/api/v1/pemesanan/4
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 16266be42c542a54
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 4,
+        "deleted": true,
+        "kamar_dikembalikan": true
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+==============================================================================
+[F12] Kegagalan internal SETELAH data ditulis, SEBELUM commit -> 500 + rollback
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+X-Simulate-Error: 1
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "SimulasiRollback041507",
+    "alamat": "Jl. Rollback No. 1",
+    "kecamatan": "Tembalang",
+    "tipe": "putri",
+    "harga_per_bulan": 900000,
+    "jumlah_kamar_tersedia": 1
+}
+<<< RESPONSE
+HTTP 500  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 081647c7d5d29d48
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "Terjadi kesalahan internal pada server.",
+        "request_id": "081647c7d5d29d48"
+    }
+}
+HASIL: PASS (diharapkan HTTP 500)
+==============================================================================
+[F13] Cek atomisitas: data tidak boleh ada setengah jalan
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos?q=SimulasiRollback041507
+X-API-Key: demo******
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200  (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 268c9c3322daee25
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": [],
+    "meta": {
+        "page": 1,
+        "per_page": 10,
+        "total": 0
+    }
+}
+HASIL: PASS (diharapkan HTTP 200)
+CEK: Tidak ada data "setengah jadi" (total=0) => PASS
+==============================================================================
+RINGKASAN: PASS=25  FAIL=0

@@ -1,0 +1,61 @@
+### LANGKAH 1: CREATE kos baru (POST)
+HTTP/1.1 201 Created
+        "id": 11,
+        "nama": "Kos Bukti Persistensi",
+        "harga_per_bulan": 875000,
+
+### LANGKAH 2: UPDATE (PATCH) harga kos id=11 menjadi 925000
+PATCH /api/v1/kos/11 -> HTTP 200
+
+### LANGKAH 3: Isi tabel SEBELUM server dihentikan
+Database: /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/data/kos.db
+
+== kos (9 baris, ditampilkan maks. 3 terakhir) ==
+id | nama                         | kecamatan        | tipe   | harga   | kamar | status  
+------------------------------------------------------------------------------------------
+7  | Kos Mawar Tembalang          | Tembalang        | putri  | 800000  | 6     | tersedia
+8  | Kos Cempaka Semarang Selatan | Semarang Selatan | campur | 1250000 | 1     | tersedia
+11 | Kos Bukti Persistensi        | Tembalang        | putri  | 925000  | 3     | tersedia
+
+Database: /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/data/kos.db
+
+== audit_log (32 baris, ditampilkan maks. 4 terakhir) ==
+id | waktu               | action | resource | rid | actor | fp       | code | result  | ringkasan                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+29 | 2026-12-22T08:11:04 | CREATE | kos      |     | admin | 2d1b3330 | 400  | FAILED  | {"error_code":"INVALID_JSON","message":"Body bukan JSON yang
+30 | 2026-12-22T08:11:04 | DELETE | kos      | 10  | admin | 2d1b3330 | 200  | SUCCESS | {"before":{"id":10,"nama":"Kos Uji Python 081104","alamat":"
+31 | 2026-12-22T08:13:24 | CREATE | kos      | 11  | admin | 2d1b3330 | 201  | SUCCESS | {"after":{"id":11,"nama":"Kos Bukti Persistensi","alamat":"J
+32 | 2026-12-22T08:13:24 | UPDATE | kos      | 11  | admin | 2d1b3330 | 200  | SUCCESS | {"changes":{"harga_per_bulan":{"from":875000,"to":925000}}} 
+
+### LANGKAH 4: HENTIKAN server API
+Saat server mati -> curl exit code=7, HTTP=000 (koneksi ditolak)
+
+### LANGKAH 5: JALANKAN ULANG server API
+Server hidup lagi -> HTTP 200
+
+### LANGKAH 6: GET kos id=11 setelah restart
+HTTP/1.1 200 OK
+        "id": 11,
+        "nama": "Kos Bukti Persistensi",
+        "harga_per_bulan": 925000,
+        "jumlah_kamar_tersedia": 3,
+
+### LANGKAH 7: Isi tabel SESUDAH restart (harus identik dengan langkah 3)
+Database: /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/data/kos.db
+
+== kos (9 baris, ditampilkan maks. 3 terakhir) ==
+id | nama                         | kecamatan        | tipe   | harga   | kamar | status  
+------------------------------------------------------------------------------------------
+7  | Kos Mawar Tembalang          | Tembalang        | putri  | 800000  | 6     | tersedia
+8  | Kos Cempaka Semarang Selatan | Semarang Selatan | campur | 1250000 | 1     | tersedia
+11 | Kos Bukti Persistensi        | Tembalang        | putri  | 925000  | 3     | tersedia
+
+Database: /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/data/kos.db
+
+== audit_log (32 baris, ditampilkan maks. 4 terakhir) ==
+id | waktu               | action | resource | rid | actor | fp       | code | result  | ringkasan                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+29 | 2026-12-22T08:11:04 | CREATE | kos      |     | admin | 2d1b3330 | 400  | FAILED  | {"error_code":"INVALID_JSON","message":"Body bukan JSON yang
+30 | 2026-12-22T08:11:04 | DELETE | kos      | 10  | admin | 2d1b3330 | 200  | SUCCESS | {"before":{"id":10,"nama":"Kos Uji Python 081104","alamat":"
+31 | 2026-12-22T08:13:24 | CREATE | kos      | 11  | admin | 2d1b3330 | 201  | SUCCESS | {"after":{"id":11,"nama":"Kos Bukti Persistensi","alamat":"J
+32 | 2026-12-22T08:13:24 | UPDATE | kos      | 11  | admin | 2d1b3330 | 200  | SUCCESS | {"changes":{"harga_per_bulan":{"from":875000,"to":925000}}} 

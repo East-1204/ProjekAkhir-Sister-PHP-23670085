@@ -1,0 +1,117 @@
+### Menjalankan server rusak di port 8002 (DB_PATH=/tidak/ada/kos.db)
+
+### SISI KLIEN: respons yang diterima klien
+KLIEN PHP cURL - MODE ERROR DATABASE - target http://127.0.0.1:8002 (server dijalankan dengan DB_PATH tidak valid)
+==============================================================================
+[D01] Health check saat database tidak tersedia -> 503
+>>> REQUEST
+GET http://127.0.0.1:8002/api/v1/health
+Timeout klien: 10 detik
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 503  (9 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 0c29bb62714dc967
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "SERVICE_UNAVAILABLE",
+        "message": "Database tidak tersedia.",
+        "request_id": "0c29bb62714dc967"
+    }
+}
+HASIL: PASS (diharapkan HTTP 503)
+CEK: Respons tidak membocorkan stack trace / detail SQL / path internal => PASS  (bersih)
+==============================================================================
+[D02] GET /kos saat database rusak -> 500
+>>> REQUEST
+GET http://127.0.0.1:8002/api/v1/kos
+X-API-Key: demo******
+Timeout klien: 10 detik
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 500  (3 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 6491ac5a4b2e9412
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "Terjadi kesalahan internal pada server.",
+        "request_id": "6491ac5a4b2e9412"
+    }
+}
+HASIL: PASS (diharapkan HTTP 500)
+CEK: Respons tidak membocorkan stack trace / detail SQL / path internal => PASS  (bersih)
+==============================================================================
+[D03] POST /kos saat database rusak -> 500
+>>> REQUEST
+POST http://127.0.0.1:8002/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos X",
+    "alamat": "Jl. X No. 1",
+    "kecamatan": "Tembalang",
+    "tipe": "putri",
+    "harga_per_bulan": 900000,
+    "jumlah_kamar_tersedia": 1
+}
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 500  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 7361644213e5816d
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "Terjadi kesalahan internal pada server.",
+        "request_id": "7361644213e5816d"
+    }
+}
+HASIL: PASS (diharapkan HTTP 500)
+CEK: Respons tidak membocorkan stack trace / detail SQL / path internal => PASS  (bersih)
+==============================================================================
+[D04] POST tanpa API key saat database rusak -> tetap 401 (autentikasi tidak butuh DB)
+>>> REQUEST
+POST http://127.0.0.1:8002/api/v1/kos
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+[]
+
+Deprecated: Function curl_close() is deprecated since 8.5, as it has no effect since PHP 8.0 in /Users/user/Desktop/ProjekAkhir_Sister_PHP_RoyYogiSaputra_23670085/clients/client_php.php on line 76
+<<< RESPONSE
+HTTP 401  (2 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 73c6c6952552a9c6
+Www-Authenticate: ApiKey realm="kos-api"
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "API key tidak ada. Sertakan header X-API-Key.",
+        "request_id": "73c6c6952552a9c6"
+    }
+}
+HASIL: PASS (diharapkan HTTP 401)
+==============================================================================
+RINGKASAN: PASS=7  FAIL=0
+
+### SISI SERVER: log kesalahan di server (detail teknis hanya ada di sini)
+[Tue Dec 22 08:14:38 2026] [0c29bb62714dc967] health: database tidak tersedia: Berkas database tidak ditemukan: /tidak/ada/kos.db
+[Tue Dec 22 08:14:38 2026] [6491ac5a4b2e9412] INTERNAL ERROR RuntimeException: Berkas database tidak ditemukan: /tidak/ada/kos.db @ Db.php:30
+[Tue Dec 22 08:14:38 2026] [6491ac5a4b2e9412] audit_log gagal ditulis: Berkas database tidak ditemukan: /tidak/ada/kos.db
+[Tue Dec 22 08:14:38 2026] [7361644213e5816d] INTERNAL ERROR RuntimeException: Berkas database tidak ditemukan: /tidak/ada/kos.db @ Db.php:30
+[Tue Dec 22 08:14:38 2026] [7361644213e5816d] audit_log gagal ditulis: Berkas database tidak ditemukan: /tidak/ada/kos.db
+[Tue Dec 22 08:14:38 2026] [73c6c6952552a9c6] audit_log gagal ditulis: Berkas database tidak ditemukan: /tidak/ada/kos.db

@@ -1,0 +1,312 @@
+KLIEN PYTHON (urllib) - target http://127.0.0.1:8000
+==============================================================================
+[P01] Health check
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/health
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200 (7 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 38277d83b526c282
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "service": "kos-api",
+        "version": "v1",
+        "database": "ok",
+        "time": "2026-12-21T11:15:13+07:00"
+    }
+}
+HASIL: PASS (diharapkan 200)
+==============================================================================
+[P02] Daftar kos (reader)
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos?per_page=2
+X-API-Key: demo******
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200 (0 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 588238aed857d236
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 1,
+            "nama": "Kos Melati Tembalang",
+            "alamat": "Jl. Banjarsari Barat No. 12",
+            "kecamatan": "Tembalang",
+            "tipe": "putri",
+            "harga_per_bulan": 850000,
+            "jumlah_kamar_tersedia": 5,
+            "fasilitas": [
+                "WiFi",
+                "AC",
+                "Kamar mandi dalam"
+            ],
+            "status": "tersedia",
+            "created_at": "2026-12-01T08:00:00+07:00",
+            "updated_at": "2026-12-21T11:15:13+07:00"
+        },
+        {
+            "id": 2,
+            "nama": "Kos Garuda Putra",
+            "alamat": "Jl. Ngesrep Timur V No. 7",
+            "kecamatan": "Banyumanik",
+            "tipe": "putra",
+            "harga_per_bulan": 700000,
+            "jumlah_kamar_tersedia": 3,
+            "fasilitas": [
+                "WiFi",
+                "Parkir motor"
+            ],
+            "status": "tersedia",
+            "created_at": "2026-12-01T08:00:00+07:00",
+            "updated_at": "2026-12-01T08:00:00+07:00"
+        }
+    ],
+    "meta": {
+        "page": 1,
+        "per_page": 2,
+        "total": 8
+    }
+}
+HASIL: PASS (diharapkan 200)
+==============================================================================
+[P03] CREATE kos (admin)
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Uji Python 111513",
+    "alamat": "Jl. Python No. 3",
+    "kecamatan": "Tembalang",
+    "tipe": "putra",
+    "harga_per_bulan": 900000,
+    "jumlah_kamar_tersedia": 2,
+    "fasilitas": [
+        "WiFi"
+    ]
+}
+<<< RESPONSE
+HTTP 201 (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: ca30e166a8e240c6
+Location: /api/v1/kos/10
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 10,
+        "nama": "Kos Uji Python 111513",
+        "alamat": "Jl. Python No. 3",
+        "kecamatan": "Tembalang",
+        "tipe": "putra",
+        "harga_per_bulan": 900000,
+        "jumlah_kamar_tersedia": 2,
+        "fasilitas": [
+            "WiFi"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-21T11:15:13+07:00",
+        "updated_at": "2026-12-21T11:15:13+07:00"
+    }
+}
+HASIL: PASS (diharapkan 201)
+==============================================================================
+[P04] Baca kos id=10
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/10
+X-API-Key: demo******
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200 (0 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 97de8b605d4beed6
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 10,
+        "nama": "Kos Uji Python 111513",
+        "alamat": "Jl. Python No. 3",
+        "kecamatan": "Tembalang",
+        "tipe": "putra",
+        "harga_per_bulan": 900000,
+        "jumlah_kamar_tersedia": 2,
+        "fasilitas": [
+            "WiFi"
+        ],
+        "status": "tersedia",
+        "created_at": "2026-12-21T11:15:13+07:00",
+        "updated_at": "2026-12-21T11:15:13+07:00"
+    }
+}
+HASIL: PASS (diharapkan 200)
+==============================================================================
+[P05] POST tanpa API key -> 401
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Uji Python 111513",
+    "alamat": "Jl. Python No. 3",
+    "kecamatan": "Tembalang",
+    "tipe": "putra",
+    "harga_per_bulan": 900000,
+    "jumlah_kamar_tersedia": 2,
+    "fasilitas": [
+        "WiFi"
+    ]
+}
+<<< RESPONSE
+HTTP 401 (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 4b1b13cc82bfe712
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "API key tidak ada. Sertakan header X-API-Key.",
+        "request_id": "4b1b13cc82bfe712"
+    }
+}
+HASIL: PASS (diharapkan 401)
+==============================================================================
+[P06] GET id tidak ada -> 404
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/9999
+X-API-Key: demo******
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 404 (0 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 93beeb055d81b0c0
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "NOT_FOUND",
+        "message": "Kos dengan id 9999 tidak ditemukan.",
+        "request_id": "93beeb055d81b0c0"
+    }
+}
+HASIL: PASS (diharapkan 404)
+==============================================================================
+[P07] Content-Type salah -> 415
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: text/plain
+Timeout klien: 10 detik
+Body:
+{
+    "nama": "Kos Uji Python 111513",
+    "alamat": "Jl. Python No. 3",
+    "kecamatan": "Tembalang",
+    "tipe": "putra",
+    "harga_per_bulan": 900000,
+    "jumlah_kamar_tersedia": 2,
+    "fasilitas": [
+        "WiFi"
+    ]
+}
+<<< RESPONSE
+HTTP 415 (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: c3552aa78c8026c5
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "UNSUPPORTED_MEDIA_TYPE",
+        "message": "Content-Type harus application/json.",
+        "request_id": "c3552aa78c8026c5",
+        "details": [
+            {
+                "field": "Content-Type",
+                "message": "Diterima: text/plain"
+            }
+        ]
+    }
+}
+HASIL: PASS (diharapkan 415)
+==============================================================================
+[P08] JSON rusak -> 400
+>>> REQUEST
+POST http://127.0.0.1:8000/api/v1/kos
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+Body:
+{"nama": 
+<<< RESPONSE
+HTTP 400 (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: f2854e1b0a61a7c0
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "error",
+    "error": {
+        "code": "INVALID_JSON",
+        "message": "Body bukan JSON yang valid.",
+        "request_id": "f2854e1b0a61a7c0",
+        "details": [
+            {
+                "field": "(body)",
+                "message": "Syntax error"
+            }
+        ]
+    }
+}
+HASIL: PASS (diharapkan 400)
+==============================================================================
+[P09] DELETE kos (admin)
+>>> REQUEST
+DELETE http://127.0.0.1:8000/api/v1/kos/10
+X-API-Key: demo******
+Content-Type: application/json
+Timeout klien: 10 detik
+<<< RESPONSE
+HTTP 200 (1 ms)
+Content-Type: application/json; charset=utf-8
+X-Request-Id: 7fdbcc98889cd2a2
+Set-Cookie: (tidak ada -> stateless)
+{
+    "status": "success",
+    "data": {
+        "id": 10,
+        "deleted": true
+    }
+}
+HASIL: PASS (diharapkan 200)
+==============================================================================
+[P10] Timeout: respons 5 dtk, batas klien 2 dtk
+>>> REQUEST
+GET http://127.0.0.1:8000/api/v1/kos/1
+X-API-Key: demo******
+X-Simulate-Delay: 5
+Timeout klien: 2 detik
+<<< RESPONSE
+KLIEN GAGAL: timeout (2002 ms)
+Tidak ada kode status HTTP yang diterima klien.
+HASIL: PASS (diharapkan timeout)
+==============================================================================
+[P11] Port tujuan mati -> koneksi ditolak
+>>> REQUEST
+GET http://127.0.0.1:8999/api/v1/health
+Timeout klien: 3 detik
+<<< RESPONSE
+KLIEN GAGAL: koneksi gagal: [Errno 111] Connection refused (0 ms)
+Tidak ada kode status HTTP yang diterima klien.
+HASIL: PASS (diharapkan refused)
+==============================================================================
+RINGKASAN: PASS=11  FAIL=0
